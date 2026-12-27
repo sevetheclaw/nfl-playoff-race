@@ -54,7 +54,7 @@ a{color:inherit;text-decoration:none}
 
 /* frame */
 .top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:3px solid var(--ink);padding-top:env(safe-area-inset-top)}
-.top>div{max-width:1240px;margin:0 auto;padding:0 16px;height:54px;display:flex;align-items:center;gap:20px}
+.top>div{max-width:1240px;margin:0 auto;padding:0 16px;height:54px;display:flex;align-items:center;gap:12px}
 .brand{font:italic 700 27px/1 var(--disp);white-space:nowrap}
 .sync{margin-left:auto;display:flex;align-items:center;gap:8px;min-height:44px;font-size:14px;color:var(--muted);white-space:nowrap}
 .sync i{width:10px;height:10px;border-radius:50%;background:var(--muted);flex:none}
@@ -62,6 +62,11 @@ a{color:inherit;text-decoration:none}
 .sync.ok i{background:var(--up)}
 .sync.bad i{background:var(--m2)}
 @keyframes pulse{50%{opacity:.3}}
+.menub{align-self:stretch;flex:none;width:56px;margin-right:-16px;display:flex;align-items:center;justify-content:center;gap:12px;background:var(--ink);color:#fff;font:600 20px/1 var(--disp)}
+.menub i{width:24px;height:3px;background:currentColor;box-shadow:0 -8px currentColor,0 8px currentColor;transform:skewX(var(--lean))}
+.menub span{display:none}
+.menub:focus-visible{outline-color:var(--flag);outline-offset:-5px}
+@media (max-width:345px){.sync span{display:none}}
 .tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--ink);color:#fff;display:grid;grid-template-columns:repeat(5,1fr);padding-bottom:env(safe-area-inset-bottom)}
 .tabs a{position:relative;isolation:isolate;height:56px;display:flex;align-items:center;justify-content:center;font:600 17px/1 var(--disp)}
 .tabs a[aria-current]{color:#000;font-weight:700}
@@ -73,6 +78,9 @@ main{max-width:1240px;margin:0 auto;padding:18px 16px 28px;display:flex;flex-dir
 .notice button{font-weight:600;min-height:36px;text-decoration:underline;text-underline-offset:3px}
 .head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 20px}
 .head p{margin-top:7px;max-width:62ch}
+.lede{font-weight:500;font-size:min(16px,4.1vw);line-height:1.35;margin-top:8px}
+.head p.lede{margin-top:8px}
+.lede+p{margin-top:5px}
 #v-hero{margin-bottom:-6px}
 .seg{display:inline-flex;border:2px solid var(--ink)}
 .seg button{min-height:42px;padding:0 13px;font:600 17px/1 var(--disp);border-right:2px solid var(--ink);white-space:nowrap}
@@ -90,6 +98,11 @@ main{max-width:1240px;margin:0 auto;padding:18px 16px 28px;display:flex;flex-dir
   main{padding:26px 24px 40px;gap:36px}
   .top>div,.notice{padding-left:24px;padding-right:24px}
   h1{font-size:60px}
+  .top>div{gap:20px}
+  .menub{width:auto;padding:0 20px;margin-right:-24px}
+  .menub span{display:inline}
+  .menub:hover{background:var(--flag);color:#000}
+  .lede{font-size:18px}
   .bleed{margin-inline:0}
 }
 
@@ -359,6 +372,30 @@ dialog .in{padding:18px 16px calc(24px + env(safe-area-inset-bottom));display:fl
 .help .strip{margin-inline:-16px}
 @media (min-width:760px){.help .strip{margin-inline:0}}
 
+/* menu: every page and what it is for */
+#menu{margin:0;width:100%;max-height:100dvh;border:0;border-bottom:6px solid var(--flag)}
+#menu[open]{animation:drop .3s var(--ease)}
+@keyframes drop{from{transform:translateY(-28px);opacity:0}}
+.mh{position:sticky;top:0;z-index:2;background:var(--bg);display:flex;align-items:center;justify-content:space-between;height:calc(57px + env(safe-area-inset-top));padding:env(safe-area-inset-top) 0 0 16px;border-bottom:3px solid var(--ink)}
+.mh h2{font-size:26px}
+.mh button{align-self:stretch;width:56px;background:var(--ink);color:#fff;text-align:center;font:400 34px/1 var(--body)}
+.mh button:focus-visible{outline-color:var(--flag);outline-offset:-5px}
+.ml a{display:grid;grid-template-columns:62px 1fr;gap:18px;align-items:center;padding:15px 16px 15px 22px;border-top:1px solid var(--line)}
+.ml a:first-child{border-top:0}
+.ml svg{display:block;width:62px;height:44px;transform:skewX(var(--lean))}
+.ml b{position:relative;isolation:isolate;display:inline-block;font:italic 700 31px/1 var(--disp)}
+.ml a[aria-current] b::before{content:"";position:absolute;inset:-3px -9px -4px -8px;z-index:-1;background:var(--flag);transform:skewX(var(--lean))}
+.ml span span{display:block;margin-top:6px;font-size:16px;line-height:1.4;color:#333b37}
+.ml a:focus-visible{outline-offset:-4px}
+@media (hover:hover){.ml a:hover{background:var(--soft)}}
+@media (min-width:760px){#menu{width:520px;margin:0 0 0 auto;height:auto;border-left:0}.ml a{padding-right:24px}}
+
+/* while the first scores load */
+.wait{display:flex;flex-direction:column;gap:12px}
+.wait .sp{height:92px}
+.wait .turf{height:210px;border-top:4px solid #fff}
+.wait .band.ghost{font:700 22px/1.2 var(--disp);color:var(--ink)}
+
 /* picks bar */
 .pbar{position:fixed;z-index:19;left:0;right:0;bottom:calc(56px + env(safe-area-inset-bottom));background:var(--flag)}
 .pbar>div{max-width:1240px;margin:0 auto;padding:4px 16px;display:flex;align-items:center;gap:14px;font-size:15px;line-height:1.25}
@@ -378,11 +415,13 @@ details.notes p{max-width:72ch;font-size:15px;color:var(--muted);margin-bottom:1
   <a class="brand" href="#scores">Playoff race</a>
   <nav class="tabs" aria-label="Views"><a href="#scores">Scores</a><a href="#odds">Odds</a><a href="#weeks">Weeks</a><a href="#bracket">Bracket</a><a href="#gamecast">Gamecast</a></nav>
   <button class="sync" id="sync" title="Refresh now"><i></i><span>Connecting</span></button>
+  <button class="menub" id="menub" aria-haspopup="dialog" aria-expanded="false" aria-label="Menu: what each page is for"><i></i><span>Menu</span></button>
 </div></header>
 <div class="notice" id="notice" role="status" hidden></div>
 <main id="view"></main>
 <div class="pbar" id="pbar" role="status" hidden></div>
 <dialog id="sheet" aria-label="Team details"></dialog>
+<dialog id="menu" aria-label="What each page is for"></dialog>
 <div class="tip" id="tip" hidden></div>
 <noscript><p style="padding:16px">This page needs JavaScript to run the odds.</p></noscript>
 <script type="application/json" id="data">{"season":2026,"asOf":1798337187160,"teams":[["Buffalo","Bills","00338D","C60C30","1F5FD0","6E9CF5"],["Miami","Dolphins","00757D","FC4C02","0A8F98","3CC4CC"],["New England","Patriots","002A54","C60C30","4F76A8","8FB3DE"],["New York","Jets","125740","D5DDD8","1B7A4B","55C088"],["Baltimore","Ravens","241773","B8962E","5B3FA8","A48BEA"],["Cincinnati","Bengals","1A1A1A","FB4F14","E05206","FF8A4C"],["Cleveland","Browns","3B2200","FF3C00","8F4A10","D98B4E"],["Pittsburgh","Steelers","101820","FFB612","A87900","FFC53D"],["Houston","Texans","03202F","C41E3A","B01E38","F0798C"],["Indianapolis","Colts","00428C","C4CCD4","2F6FB0","79B1EA"],["Jacksonville","Jaguars","006273","D7A22A","007F8C","3FBFCB"],["Tennessee","Titans","0C2340","4B92DB","3B84D0","7DB8F2"],["Denver","Broncos","BF3D08","0A2343","1F3B73","F2894F"],["Kansas City","Chiefs","C8102E","FFB81C","D0142C","FF7383"],["Las Vegas","Raiders","101010","A5ACAF","5F666E","B3BBC4"],["Los Angeles","Chargers","0070AD","FFC20E","0B84C6","55B8EE"],["Dallas","Cowboys","003594","9DB1C4","2B5FA8","8DB4E8"],["New York","Giants","0B2265","C8203E","1D43A8","86A5F0"],["Philadelphia","Eagles","004C54","A5ACAF","0B6B6F","4FB9BD"],["Washington","Commanders","5A1414","FFB612","7A1F1F","D98383"],["Chicago","Bears","0B162A","E0530F","CF4A0A","FF9055"],["Detroit","Lions","0072AB","B0B7BC","147DB8","5DB9EC"],["Green Bay","Packers","203731","FFB612","2F7A45","6CC387"],["Minnesota","Vikings","4F2683","FFC62F","6B35B0","B690F0"],["Atlanta","Falcons","A71930","A5ACAF","C2112B","F77B8B"],["Carolina","Panthers","0073AE","101820","0A86C0","53BDF0"],["New Orleans","Saints","151515","D3BC8D","8D6F27","D9C08A"],["Tampa Bay","Buccaneers","B80D0D","5C5550","B51010","F2776F"],["Arizona","Cardinals","97233F","FFB612","A81F4E","EE82A8"],["Los Angeles","Rams","003594","FFA300","2B5BD7","83A6FF"],["San Francisco","49ers","AA0000","C5A76A","B91C1C","F28B82"],["Seattle","Seahawks","002244","69BE28","478F17","8AD74E"]],"games":[[401872656,1,29816660,31,2,13,10,3.0,-166,140,0],[401872657,1,29818115,29,30,7,27,3.5,-218,180,1],[401872661,1,29821980,25,20,37,59,-3.0,140,-166,0],[401872925,1,29821980,5,27,33,27,3.5,-205,170,0],[401872923,1,29821980,21,26,31,30,7.0,-325,260,0],[401872660,1,29821980,8,0,31,36,-1.5,-108,-112,0],[401872659,1,29821980,9,4,23,41,-3.0,136,-162,0],[401872922,1,29821980,10,6,34,10,8.5,-470,360,0],[401872658,1,29821980,7,24,20,13,6.5,-298,240,0],[401872924,1,29821980,11,3,10,23,1.5,-118,-102,0],[401872926,1,29822185,15,28,14,26,8.5,-455,350,0],[401872928,1,29822185,14,1,27,13,3.0,-170,142,0],[401872927,1,29822185,23,22,39,22,1.5,-125,105,0],[401872929,1,29822185,18,19,24,22,6.0,-245,200,0],[401872930,1,29822420,17,16,28,20,-3.0,140,-166,0],[401872931,1,29823855,13,12,31,10,2.5,-130,110,0],[401872932,2,29828175,0,21,41,31,5.5,-238,195,0],[401872933,2,29832060,24,25,3,34,-2.5,130,-155,0],[401872938,2,29832060,4,26,17,24,8.5,-375,295,0],[401872937,2,29832060,20,23,3,9,4.5,-218,180,0],[401872934,2,29832060,8,5,6,20,3.0,-148,124,0],[401872946,2,29832060,2,7,20,3,4.5,-225,185,0],[401872936,2,29832060,3,22,17,20,-3.5,154,-185,0],[401872935,2,29832060,27,6,19,23,8.5,-425,330,0],[401872939,2,29832060,11,18,20,24,-7.0,260,-325,0],[401872940,2,29832245,12,10,20,13,2.5,-148,124,0],[401872941,2,29832245,15,14,14,26,6.5,-325,260,0],[401872943,2,29832265,28,31,7,31,-3.5,180,-218,0],[401872944,2,29832265,16,19,37,20,3.5,-218,180,0],[401872942,2,29832265,30,1,35,13,12.5,-900,600,0],[401872945,2,29832500,13,9,33,30,6.0,-265,215,0],[401872947,2,29833935,29,17,28,6,6.5,-298,240,0],[401872948,3,29838255,22,24,14,35,4.5,-230,190,0],[401872953,3,29842140,0,15,24,16,7.0,-325,260,0],[401872949,3,29842140,6,25,21,18,-2.5,114,-135,0],[401872954,3,29842140,21,3,31,24,7.0,-325,260,0],[401872951,3,29842140,9,8,19,17,-1.5,105,-125,0],[401872957,3,29842140,10,2,35,6,3.0,-162,136,0],[401872952,3,29842140,1,13,10,24,-10.0,440,-600,0],[401872956,3,29842140,17,11,12,7,2.5,-130,110,0],[401872950,3,29842140,7,5,30,27,-3.5,150,-180,0],[401872955,3,29842140,19,31,33,31,-8.5,320,-410,0],[401872958,3,29842325,30,28,36,30,7.5,-395,310,0],[401872959,3,29842325,27,23,16,23,-1.5,-108,-112,0],[401872960,3,29842345,16,4,31,34,-3.0,142,-170,1],[401872961,3,29842345,26,14,27,35,3.5,-192,160,0],[401872962,3,29842580,12,29,30,26,1.5,-112,-108,0],[401872963,3,29844015,20,18,27,7,-3.5,164,-198,0],[401872964,4,29848335,6,7,27,24,-2.5,124,-148,0],[401872965,4,29852010,19,9,13,30,-4.5,190,-230,1],[401872973,4,29852220,4,11,24,18,11.5,-800,550,0],[401872971,4,29852220,0,2,26,29,7.0,-345,275,0],[401872972,4,29852220,20,3,23,12,3.5,-192,160,0],[401872969,4,29852220,5,10,17,22,2.5,-148,124,0],[401872967,4,29852220,8,16,30,34,3.0,-155,130,0],[401872966,4,29852220,17,28,36,24,-2.5,114,-135,0],[401872970,4,29852220,18,29,20,24,-3.5,164,-198,0],[401872968,4,29852220,27,22,14,17,-3.0,130,-155,0],[401872974,4,29852405,23,1,15,10,10.0,-535,400,0],[401872976,4,29852425,14,13,27,30,-4.5,185,-225,0],[401872977,4,29852425,31,15,30,23,7.0,-345,275,0],[401872975,4,29852425,30,12,24,14,3.0,-166,140,0],[401872978,4,29852660,25,21,32,26,-4.5,185,-225,0],[401872979,4,29854095,26,24,24,45,1.5,-118,-102,0],[401872980,5,29858415,16,27,16,24,9.5,-535,400,0],[401872981,5,29862090,10,18,19,17,7.5,-380,300,1],[401872990,5,29862300,22,20,31,7,-1.5,105,-125,0],[401872982,5,29862300,1,5,24,31,-7.0,280,-355,0],[401872986,5,29862300,2,14,45,17,3.5,-180,150,0],[401872987,5,29862300,26,23,13,23,-2.5,120,-142,0],[401872983,5,29862300,3,6,17,12,2.5,-142,120,0],[401872985,5,29862300,7,9,34,22,3.0,-162,136,0],[401872984,5,29862300,11,8,3,26,-6.5,250,-310,0],[401872988,5,29862300,19,17,27,27,3.5,-180,150,0],[401872989,5,29862485,15,12,17,23,-3.5,160,-192,0],[401872991,5,29862505,28,21,21,45,-5.5,215,-265,0],[401872992,5,29862505,31,30,29,32,3.0,-166,140,0],[401872993,5,29862740,24,4,23,30,3.5,-175,145,0],[401872994,5,29864175,29,0,34,37,3.5,-185,154,0],[401872995,6,29868495,12,31,17,14,-2.5,130,-155,0],[401872996,6,29872170,10,8,31,34,2.5,-142,120,1],[401872999,6,29872380,24,20,23,31,-1.5,-102,-118,0],[401872997,6,29872380,6,4,13,10,-3.0,142,-170,0],[401873003,6,29872380,9,11,20,26,6.5,-298,240,0],[401873001,6,29872380,2,3,26,19,7.5,-345,275,0],[401873000,6,29872380,17,26,27,34,-1.5,-112,-108,0],[401872998,6,29872380,18,25,14,25,-3.0,136,-162,0],[401873002,6,29872380,27,7,19,26,-2.5,120,-142,0],[401873004,6,29872565,29,28,16,18,12.5,-700,500,0],[401873006,6,29872585,13,15,22,6,7.5,-455,350,0],[401873005,6,29872585,14,0,30,33,-5.5,195,-238,0],[401873007,6,29872820,22,16,23,13,-1.5,-105,-115,0],[401873008,6,29874255,30,19,23,17,7.5,-395,310,0],[401873010,7,29878575,20,2,30,24,3.0,-155,130,0],[401873011,7,29882250,26,7,10,16,-3.0,136,-162,1],[401873017,7,29882460,24,30,29,20,-2.5,130,-155,0],[401873012,7,29882460,4,5,13,35,-3.0,136,-162,0],[401873018,7,29882460,25,27,13,43,3.0,-166,140,0],[401873016,7,29882460,8,17,21,27,10.0,-520,390,0],[401873014,7,29882460,23,9,16,10,6.5,-325,260,0],[401873015,7,29882460,3,1,25,28,3.5,-218,180,0],[401873013,7,29882460,11,6,24,27,-1.5,110,-130,0],[401873019,7,29882645,28,12,16,30,-4.5,190,-230,0],[401873020,7,29882665,21,22,20,17,3.5,-192,160,0],[401873021,7,29882665,14,29,21,35,-3.5,150,-180,0],[401873022,7,29882900,31,13,20,3,3.0,-162,136,0],[401873009,7,29884335,18,16,21,38,-4.5,185,-225,0],[401873023,8,29888655,22,25,27,19,3.5,-192,160,0],[401873026,8,29892600,0,4,36,10,3.0,-162,136,0],[401873031,8,29892600,5,11,43,36,13.5,-900,600,0],[401873024,8,29892600,16,28,30,33,7.0,-340,270,0],[401873030,8,29892600,21,23,19,15,3.0,-170,142,0],[401873028,8,29892600,10,9,42,7,10.0,-485,370,0],[401873029,8,29892600,3,14,33,38,1.5,-125,105,0],[401873027,8,29892600,7,6,27,6,3.5,-198,164,0],[401873025,8,29892600,27,24,16,0,2.5,-130,110,0],[401873032,8,29892785,29,15,24,9,6.5,-285,230,0],[401873033,8,29892805,12,13,28,24,1.5,-112,-108,0],[401873034,8,29892805,1,2,19,24,-7.0,275,-345,0],[401873035,8,29893040,19,18,27,10,6.0,-278,225,0],[401873036,8,29894475,31,20,17,34,3.0,-166,140,0],[401873037,9,29898795,4,10,10,33,-8.5,350,-455,0],[401873038,9,29902470,24,5,17,34,-3.0,150,-180,1],[401873041,9,29902680,25,12,21,26,-3.0,130,-155,0],[401873040,9,29902680,9,16,23,27,-4.5,180,-218,0],[401873045,9,29902680,13,3,35,12,9.5,-520,390,0],[401873042,9,29902680,1,21,9,19,-6.5,245,-305,0],[401873039,9,29902680,26,6,23,22,4.5,-225,185,0],[401873044,9,29902680,18,17,11,19,-3.0,136,-162,0],[401873043,9,29902680,19,29,13,20,-4.5,185,-225,0],[401873046,9,29902865,15,8,22,44,-5.5,190,-230,0],[401873049,9,29902885,2,22,27,45,3.0,-185,154,0],[401873048,9,29902885,31,28,17,3,8.5,-455,350,0],[401873047,9,29902885,30,14,38,17,8.5,-410,320,0],[401873050,9,29903120,20,27,27,24,6.5,-290,235,0],[401873051,9,29904555,23,0,6,23,-3.0,154,-185,0],[401873052,10,29908875,17,19,21,24,1.5,-122,102,0],[401873053,10,29912550,21,2,35,10,2.5,-148,124,1],[401873058,10,29912760,24,13,13,35,-3.0,145,-175,0],[401873056,10,29912760,6,8,27,24,-4.5,164,-198,0],[401873060,10,29912760,22,23,10,30,2.5,-148,124,0],[401873059,10,29912760,9,1,24,22,4.5,-225,185,0],[401873055,10,29912760,26,25,17,20,1.5,-110,-110,0],[401873054,10,29912760,3,0,12,31,-8.5,370,-485,0],[401873057,10,29912760,11,10,23,40,-10.5,470,-650,0],[401873061,10,29912945,28,29,6,34,-10.0,410,-550,0],[401873062,10,29912945,14,31,13,21,-6.5,240,-298,0],[401873063,10,29912965,16,30,40,46,-3.5,170,-205,0],[401873064,10,29913200,5,7,38,18,4.5,-218,180,0],[401873065,10,29914635,4,15,20,23,4.5,-225,185,0],[401873066,11,29918955,8,9,26,3,12.5,-750,533,0],[401873070,11,29922840,0,1,26,9,16.5,-1820,980,0],[401873068,11,29922840,25,4,35,33,2.5,-141,119,0],[401873071,11,29922840,20,26,21,13,11.5,-670,488,0],[401873073,11,29922840,16,11,51,30,7.5,-359,288,0],[401873072,11,29922840,21,27,31,21,3.5,-221,184,0],[401873067,11,29922840,13,28,34,7,15.5,-1460,850,0],[401873076,11,29922840,18,7,19,16,-3.5,164,-196,0],[401873074,11,29923025,15,3,24,27,3.0,-181,152,0],[401873075,11,29923045,12,14,38,24,11.5,-650,474,0],[401873069,11,29923045,17,10,23,18,-6.0,215,-261,0],[401873077,11,29923280,30,23,35,10,4.5,-203,170,1],[401873078,11,29924715,19,5,22,20,-6.0,238,-292,0],[401873079,12,29927580,29,22,26,13,2.5,-137,116,0],[401873081,12,29928600,21,20,35,39,-1.5,-101,-116,0],[401873080,12,29928810,16,18,38,39,8.5,-451,351,0],[401873082,12,29929040,0,13,13,10,3.0,-156,131,0],[401873083,12,29930160,7,12,27,5,-4.5,198,-239,0],[401873087,12,29932920,5,26,19,9,9.5,-490,378,0],[401873085,12,29932920,8,4,26,23,6.5,-302,246,0],[401873088,12,29932920,9,17,30,34,-4.5,192,-232,0],[401873090,12,29932920,10,11,37,20,13.5,-1040,670,0],[401873089,12,29932920,1,3,12,23,-6.5,246,-304,0],[401873084,12,29932920,23,24,28,14,6.5,-316,256,0],[401873093,12,29933105,15,2,10,35,-3.0,150,-178,0],[401873092,12,29933125,28,19,17,27,-6.0,252,-310,0],[401873091,12,29933125,30,31,20,17,-1.5,-102,-115,0],[401873086,12,29933360,6,14,13,16,6.5,-279,228,0],[401873094,12,29934795,27,25,20,38,3.5,-190,159,0],[401873096,13,29939115,29,13,10,17,1.5,-118,100,0],[401873098,13,29943000,24,21,12,20,-6.5,258,-318,0],[401873100,13,29943000,20,10,27,9,3.0,-173,145,0],[401873097,13,29943000,6,5,27,10,-7.0,280,-349,0],[401873099,13,29943000,26,22,20,33,-6.5,244,-300,0],[401873095,13,29943000,17,30,23,33,-7.0,284,-354,0],[401873101,13,29943000,27,15,20,12,6.0,-284,232,0],[401873102,13,29943000,11,19,27,20,-3.5,173,-207,0],[401873104,13,29943185,28,18,39,38,-3.5,174,-209,0],[401873103,13,29943185,12,1,41,10,16.5,-1940,1020,0],[401873106,13,29943205,23,25,30,17,6.5,-293,239,0],[401873105,13,29943205,2,0,26,24,-8.5,358,-462,0],[401873107,13,29943440,7,8,13,10,-2.5,110,-130,0],[401873108,13,29944875,31,16,36,10,5.5,-249,205,0],[401873109,14,29949195,2,23,9,10,-4.5,195,-235,0],[401873116,14,29953080,4,27,32,33,2.5,-135,114,0],[401873115,14,29953080,25,26,52,35,6.0,-280,229,0],[401873119,14,29953080,5,13,30,20,-2.5,111,-131,0],[401873110,14,29953080,6,24,27,13,3.5,-188,158,0],[401873117,14,29953080,21,11,31,24,9.5,-531,404,0],[401873111,14,29953080,1,20,23,29,-16.5,900,-1580,0],[401873112,14,29953080,3,12,22,24,-3.0,155,-185,0],[401873114,14,29953080,18,9,0,27,3.0,-157,132,0],[401873113,14,29953080,19,8,22,19,-3.0,137,-163,0],[401873118,14,29953265,14,15,18,41,3.0,-165,139,0],[401873121,14,29953285,31,17,38,10,9.5,-469,363,0],[401873120,14,29953285,30,29,27,12,4.5,-241,200,0],[401873122,14,29953520,22,0,37,40,-2.5,128,-151,0],[401873123,14,29954955,10,7,27,9,5.5,-256,211,0],[401873124,15,29959275,15,30,21,31,-9.5,397,-522,0],[401873125,15,29961960,18,31,17,25,-11.5,521,-730,0],[401873126,15,29962160,0,20,34,28,3.0,-178,149,0],[401873129,15,29963160,25,5,45,20,-3.5,164,-196,0],[401873133,15,29963160,22,1,28,7,13.5,-1020,670,0],[401873132,15,29963160,8,10,10,16,3.5,-203,170,0],[401873130,15,29963160,17,6,21,13,2.5,-137,116,0],[401873128,15,29963160,7,4,13,13,2.5,-142,120,0],[401873134,15,29963160,27,26,20,32,6.5,-303,246,0],[401873131,15,29963160,11,9,20,14,1.5,-130,110,0],[401873127,15,29963160,19,24,21,22,5.5,-290,237,0],[401873135,15,29963345,28,3,14,35,-4.5,183,-220,0],[401873136,15,29963365,29,16,30,23,4.5,-222,184,0],[401873137,15,29963365,14,12,30,31,-6.5,230,-281,0],[401873138,15,29963600,23,21,24,27,3.5,-195,163,0],[401873139,15,29965035,13,2,20,23,10.5,-640,468,0],[401873140,16,29969355,18,8,13,17,-6.5,235,-287,0],[401873141,16,29970360,20,22,21,19,3.5,-183,153,0],[401873142,16,29970570,12,0,20,24,-3.0,144,-171,0],[401873143,16,29970795,31,29,20,13,3.5,-205,171,0],[401873145,16,29972010,9,5,23,41,-9.5,364,-470,0],[401873147,16,29972220,23,19,null,null,7.0,-308,250,0],[401873146,16,29973240,24,27,null,null,-3.0,144,-172,0],[401873149,16,29973240,4,6,null,null,3.0,-157,133,0],[401873150,16,29973240,1,15,null,null,-4.5,175,-209,0],[401873148,16,29973240,26,28,null,null,6.5,-272,223,0],[401873151,16,29973240,3,2,null,null,2.5,-139,117,0],[401873144,16,29973240,7,25,null,null,-3.0,128,-152,0],[401873152,16,29973425,14,11,null,null,3.0,-156,132,0],[401873153,16,29973445,13,30,null,null,-2.5,130,-154,0],[401873154,16,29973680,16,10,null,null,-3.5,169,-202,0],[401873155,16,29975115,21,17,null,null,6.0,-273,224,0],[401873156,17,29979435,5,4,null,null,null,null,null,0],[401873160,17,29982090,10,19,null,null,7.5,-424,333,0],[401873158,17,29982300,15,13,null,null,-7.5,343,-439,0],[401873164,17,29983320,24,26,null,null,1.5,-117,-101,0],[401873167,17,29983320,25,31,null,null,-3.5,165,-197,0],[401873162,17,29983320,6,9,null,null,6.0,null,null,0],[401873165,17,29983320,16,17,null,null,2.5,-143,121,0],[401873161,17,29983320,1,0,null,null,-15.5,900,-1560,0],[401873163,17,29983320,3,23,null,null,-3.5,171,-204,0],[401873159,17,29983320,27,29,null,null,-3.5,159,-189,0],[401873166,17,29983320,11,7,null,null,-2.5,116,-138,0],[401873168,17,29983505,28,14,null,null,-3.0,139,-165,0],[401873169,17,29983525,20,21,null,null,3.5,-180,152,0],[401873170,17,29983525,30,18,null,null,16.5,-1560,900,0],[401873157,17,29983760,2,12,null,null,-3.0,137,-163,0],[401873171,17,29985195,22,8,null,null,4.5,-218,182,0],[401873184,18,29993400,28,30,null,null,null,null,null,0],[401873183,18,29993400,4,7,null,null,null,null,null,0],[401873181,18,29993400,0,3,null,null,null,null,null,0],[401873172,18,29993400,25,24,null,null,null,null,null,0],[401873174,18,29993400,5,6,null,null,null,null,null,0],[401873179,18,29993400,12,15,null,null,null,null,null,0],[401873176,18,29993400,22,21,null,null,null,null,null,0],[401873187,18,29993400,8,11,null,null,null,null,null,0],[401873177,18,29993400,9,10,null,null,null,null,null,0],[401873178,18,29993400,13,14,null,null,null,null,null,0],[401873185,18,29993400,29,31,null,null,null,null,null,0],[401873173,18,29993400,23,20,null,null,null,null,null,0],[401873180,18,29993400,2,1,null,null,null,null,null,0],[401873186,18,29993400,26,27,null,null,null,null,null,0],[401873182,18,29993400,17,18,null,null,null,null,null,0],[401873175,18,29993400,19,16,null,null,null,null,null,0]],"hist":[[[556,245,374,611,709,521,222,534,363,228,653,237,249,643,588,269,327,527,505,344,668,427,258,620,329,254,410,422,559,217,647,483],[327,111,186,376,428,244,75,253,226,131,507,136,101,432,351,116,164,343,323,171,390,194,90,325,223,169,300,308,292,72,399,236],[98,14,36,107,179,80,13,75,24,9,109,12,15,124,86,19,28,78,74,27,157,58,18,115,27,13,30,40,96,13,148,79]],[[633,133,593,462,601,758,341,319,251,237,616,218,338,687,710,103,470,346,573,157,505,356,327,771,98,414,592,277,259,361,783,710],[385,54,340,221,290,481,125,104,176,160,516,148,120,402,450,28,301,209,419,71,212,146,116,526,55,293,475,176,56,97,472,375],[122,4,86,50,95,198,27,18,6,6,62,7,24,142,151,2,44,25,79,4,51,31,22,189,2,31,62,11,15,29,235,170]],[[737,83,389,341,634,624,381,427,155,263,781,93,434,812,781,65,447,410,393,232,735,485,141,862,268,397,462,188,256,331,813,580],[578,43,199,180,346,318,158,178,90,161,693,56,122,460,407,11,303,288,283,127,284,146,23,547,176,313,374,137,60,91,573,277],[149,1,20,20,101,87,28,30,2,7,108,1,40,218,188,1,27,26,20,9,136,57,4,314,12,17,26,3,10,17,242,80]],[[586,70,599,277,645,526,487,374,93,373,868,51,400,893,722,36,532,556,268,104,788,326,208,865,511,555,198,86,111,443,869,582],[386,42,418,154,369,250,236,145,40,187,751,22,90,638,267,5,370,403,180,48,336,82,32,549,362,445,130,63,20,116,632,232],[62,0,44,10,95,42,36,17,1,14,208,0,26,342,102,0,38,43,7,2,148,19,6,285,38,38,3,0,1,27,276,68]],[[719,26,738,276,694,594,369,481,143,236,889,11,435,886,493,9,397,562,265,102,588,495,423,930,392,555,138,212,38,396,951,557],[427,12,464,97,394,280,137,188,58,126,811,5,130,708,160,1,286,454,197,63,121,126,70,683,272,470,100,158,3,66,804,127],[115,0,86,9,116,59,13,29,1,4,216,0,28,301,23,0,8,28,4,0,36,37,16,379,13,29,0,1,0,12,404,31]],[[773,16,776,216,527,603,479,568,275,124,820,28,513,916,361,4,369,469,199,116,741,531,544,945,276,697,192,123,80,240,972,505],[465,7,470,59,223,295,219,264,161,83,738,18,149,763,87,0,319,415,173,93,162,109,73,655,169,618,132,81,7,23,885,86],[162,0,109,6,45,65,23,43,3,0,117,0,43,375,9,0,2,6,1,0,61,35,20,378,3,44,1,0,0,2,432,16]],[[794,24,738,104,350,828,546,715,169,78,881,10,685,861,214,3,448,619,49,77,747,555,463,954,394,383,129,291,28,284,935,643],[530,11,432,28,71,461,182,286,99,52,840,9,310,626,63,0,360,543,40,58,170,107,47,677,322,325,107,247,3,43,776,178],[163,0,75,1,15,179,33,86,0,0,141,0,88,215,2,0,5,26,0,0,82,48,15,452,6,8,0,1,0,5,316,36]],[[924,7,794,25,150,856,382,835,144,28,942,5,799,809,298,1,279,695,21,110,884,679,524,919,239,292,135,457,47,354,948,417],[653,2,342,4,24,468,80,428,68,16,912,4,459,443,97,0,231,659,19,91,306,161,60,473,196,258,121,425,5,57,847,90],[266,0,67,0,1,145,6,126,0,0,174,0,112,102,2,0,1,28,0,0,182,83,23,304,1,2,0,1,0,7,359,8]],[[985,2,628,7,98,944,279,848,247,11,972,1,900,903,176,0,261,749,5,53,865,728,675,831,157,244,155,480,8,384,965,441],[898,0,101,1,10,620,39,331,67,3,929,1,517,450,33,0,223,726,5,46,344,238,123,295,146,232,149,472,0,48,873,79],[374,0,7,0,0,155,0,66,0,0,161,0,141,94,0,0,0,31,0,0,186,110,42,152,0,0,0,0,0,10,459,10]],[[998,0,456,2,53,982,505,813,151,8,992,0,956,973,111,0,248,641,8,129,856,855,395,943,84,365,83,483,1,442,986,483],[978,0,22,0,2,800,67,131,22,1,977,0,485,510,5,0,237,630,8,125,248,313,19,421,82,358,81,479,0,42,894,64],[438,0,0,0,0,159,0,12,0,0,142,0,135,114,0,0,0,4,0,0,121,146,3,188,0,0,0,0,0,10,519,9]],[[999,0,473,7,30,969,590,671,244,2,983,0,987,986,58,0,165,725,3,175,889,908,364,891,80,506,66,357,0,392,995,483],[986,0,14,0,1,787,119,93,57,0,942,0,552,448,0,0,143,699,3,155,293,404,20,283,79,501,65,355,0,29,928,43],[507,0,1,0,0,73,1,2,0,0,60,0,226,131,0,0,0,12,0,0,121,164,2,49,0,0,0,0,0,8,635,8]],[[1000,0,579,7,9,983,292,809,258,0,985,0,976,976,126,0,36,790,12,226,964,876,229,939,40,853,28,82,0,580,1000,346],[996,0,4,0,0,829,34,136,60,0,940,0,536,462,2,0,30,763,11,196,458,223,6,312,40,852,27,81,0,13,986,1],[779,0,0,0,0,61,0,3,0,0,46,0,90,21,0,0,0,5,0,0,123,47,0,23,0,0,0,0,0,5,797,0]],[[1000,0,668,2,5,890,508,876,64,0,978,0,970,987,52,0,29,844,5,127,990,903,271,980,25,863,12,102,0,350,1000,499],[984,0,16,0,0,457,140,403,40,0,960,0,453,547,1,0,29,842,5,125,513,176,2,309,25,863,12,100,0,1,998,0],[624,0,3,0,0,17,0,21,0,0,55,0,183,98,0,0,0,0,0,0,129,30,0,18,0,0,0,0,0,0,823,0]],[[1000,0,495,0,0,977,716,812,10,0,997,0,996,991,5,0,25,710,0,272,996,928,192,997,0,907,0,96,0,194,1000,682],[1000,0,0,0,0,674,163,162,4,0,996,0,647,353,0,0,25,705,0,270,459,155,0,386,0,907,0,93,0,0,1000,0],[693,0,0,0,0,21,0,0,0,0,31,0,248,8,0,0,0,0,0,0,60,11,0,8,0,0,0,0,0,0,921,0]],[[1000,0,828,0,0,951,432,821,0,0,1000,0,1000,968,0,0,0,957,0,43,994,991,180,989,0,1000,0,0,0,172,1000,675],[1000,0,0,0,0,735,120,145,0,0,1000,0,935,65,0,0,0,957,0,43,429,439,0,132,0,1000,0,0,0,0,1000,0],[770,0,0,0,0,0,0,0,0,0,17,0,212,0,0,0,0,0,0,0,28,21,0,0,0,0,0,0,0,0,951,0]]]}</script>
@@ -805,6 +844,7 @@ var LASTWEEK = Math.max.apply(null, G.map(function (g) { return g.w; }));
 
 // ---------- state ----------
 var S = { main: null, pick: null, cur: null, base: null, baseLabel: '', lock: null, prob: [], forced: {}, hist: D.hist.slice(), okAt: 0, tries: 0, err: false, busy: false, feedWeek: null, over: false };
+var BORN = Date.now();
 var U = { pulled: !!load('pulled'), view: 'scores', open: null, week: null, game: null, metric: 0, conf: 0, sort: -1, wtab: 'games', tsel: null, sheet: null, picks: {} };
 var SUM = {};                                     // per game: parsed play-by-play
 var DAY = { key: '', pts: [], hist: {}, busy: false };
@@ -1514,8 +1554,31 @@ function reopen(id) {                              // open a row, or close it
 }
 
 
+// ---------- what each page is for ----------
+// [address, name, sentence in the menu, line at the top of the page, a small picture of it]
+var PAGES = [
+  ['scores', 'Scores', 'This week’s games live, and what each result does to the playoff race.', 'This week’s games and how they move the race.',
+    '<path d="M0 0h64v44H0z"/><path d="M0 0h27v44H0z" fill="#ffd500"/><path d="M27 0h5v44h-5z" fill="#fff"/>'],
+  ['odds', 'Odds', 'Every team’s chance of making the playoffs, winning its division or taking the No. 1 seed.', 'Playoff, division and No. 1 seed odds by team.',
+    '<path d="M0 0h64v44H0z" fill="#1a8747"/><path d="M8 8h48v6H8zM8 19h33v6H8zM8 30h16v6H8z" fill="#fff"/>'],
+  ['weeks', 'Weeks', 'Pick winners for the games left, or look back at any week and how the odds moved.', 'Pick winners ahead, or look back at any week.',
+    '<path d="M0 0h64v44H0z"/><path d="M8 8h9v12H8zM21 8h9v12h-9zM34 8h9v12h-9zM47 8h9v12h-9zM8 24h9v12H8zM34 24h9v12h-9zM47 24h9v12h-9z" fill="#fff"/><path d="M21 24h9v12h-9z" fill="#ffd500"/>'],
+  ['bracket', 'Bracket', 'Fill in the playoffs through the Super Bowl, with matchups that follow your picks.', 'Fill in the playoffs through the Super Bowl.',
+    '<path d="M0 0h64v44H0z" fill="#1a8747"/><path d="M8 9h17v26H8M25 22h17M56 9H42v26h14" fill="none" stroke="#fff" stroke-width="4"/>'],
+  ['gamecast', 'Gamecast', 'One game up close, with ball position, latest plays, win probability and box score.', 'One game up close: plays, odds and box score.',
+    '<path d="M0 0h64v44H0z" fill="#1a8747"/><path d="M0 0h9v44H0zM55 0h9v44h-9z"/><path d="M19 0h2v44h-2zM31 0h2v44h-2zM43 0h2v44h-2z" fill="#fff" opacity=".7"/><path d="M36 0h3v44h-3z" fill="#ffd500"/><ellipse cx="27" cy="22" rx="8" ry="5" fill="#7a3f1a" stroke="#fff" stroke-width="2"/>']
+];
+function lede(v) { return '<p class="lede">' + PAGES.filter(function (p) { return p[0] === v; })[0][3] + '</p>'; }
+function openMenu() {
+  var m = $('menu');
+  m.innerHTML = '<div class="mh"><h2>What each page is for</h2><button data-menuclose aria-label="Close menu">\u00d7</button></div><nav class="ml" aria-label="Pages">' + PAGES.map(function (p) {
+    return '<a href="#' + p[0] + '"' + (U.view === p[0] ? ' aria-current="page"' : '') + '><svg viewBox="0 0 64 44" aria-hidden="true">' + p[4] + '</svg><span><b>' + p[1] + '</b><span>' + p[2] + '</span></span></a>';
+  }).join('') + '</nav>';
+  if (!m.open) m.showModal(); $('menub').setAttribute('aria-expanded', 'true');
+}
+
 // ---------- views ----------
-function headline() {
+function headline(top) {
   var live = G.filter(function (g) { return g.st === 'in'; }), w = curWeek(), up = G.filter(function (g) { return g.st === 'pre' && g.w === w; }).sort(function (a, b) { return a.ts - b.ts; });
   var s = '';
   if (S.over || !openWeeks().length) return ['Regular season final', 'Every game is in. These are the seeds.'];
@@ -1523,9 +1586,9 @@ function headline() {
   else { var nx = up.filter(function (g) { return !late(g); }); if (nx.length) { var n = nx.filter(function (g) { return g.ts === nx[0].ts; }).length; s = nx[0].tbd ? plural(nx.length, 'game') + ' to come.' : 'Next kickoff ' + when(nx[0]) + (n > 1 ? ', ' + n + ' games' : '') + '.'; } }
   if (S.cur) {
     var big = up.concat(live).map(function (g) { return [swing(g.i), g]; }).sort(function (a, b) { return b[0] - a[0]; })[0];
-    if (big && big[0] > 0.05) s += ' The most rides on ' + esc(TM[big[1].a].nick) + ' at ' + esc(TM[big[1].h].nick) + '.';
+    if (big && big[0] > 0.05 && big[1] !== top) s += ' The most rides on ' + esc(TM[big[1].a].nick) + ' at ' + esc(TM[big[1].h].nick) + '.';
   }
-  return ['Week ' + w, s];
+  return ['Week ' + w + ' scores', s];
 }
 function finBox(g) {
   var hw = g.hs > g.as, aw = g.as > g.hs;
@@ -1545,10 +1608,12 @@ function todayChart() {
   }, W);
 }
 function viewScores() {
-  var hd = headline(), w = curWeek(), live = G.filter(function (g) { return g.st === 'in'; }), up = G.filter(function (g) { return g.st === 'pre' && g.w === w; }), fin = G.filter(function (g) { return g.st === 'post' && g.w === w; });
+  var w = curWeek(), live = G.filter(function (g) { return g.st === 'in'; }), up = G.filter(function (g) { return g.st === 'pre' && g.w === w; }), fin = G.filter(function (g) { return g.st === 'post' && g.w === w; });
   live.sort(function (a, b) { return Math.round(rode(b.i) * 10) - Math.round(rode(a.i) * 10) || a.ts - b.ts || a.i - b.i; }); up.sort(function (a, b) { return a.ts - b.ts || swing(b.i) - swing(a.i); }); fin.sort(function (a, b) { return b.ts - a.ts; });
   // the top of the page is the live game that matters most, or the next one if nothing is on
-  var top = live.length ? live : up.length ? [up.slice().sort(function (a, b) { return rode(b.i) - rode(a.i) || a.ts - b.ts; })[0]] : [], inList = up.filter(function (g) { return top.indexOf(g) < 0; });
+  var top = live.length ? live : up.length ? [up.slice().sort(function (a, b) { return rode(b.i) - rode(a.i) || a.ts - b.ts; })[0]] : [], inList = up.filter(function (g) { return top.indexOf(g) < 0; }), hd = headline(top[0]);
+  // hold the top panel until the feed has answered, so it never flashes a game that is over or isn't the big one
+  var ready = S.fresh || S.err || S.over || (live.length && S.main) || Date.now() - BORN > 5000;
   var on = inList.some(function (g) { return g.id === U.open; }) ? U.open : openId(top), days = [], left = '';
   inList.forEach(function (g) { var d = g.tbd ? 'Time to be set' : footballDay(g.ts) === footballDay(Date.now()) ? 'Later today' : day(g.ts); var x = days[days.length - 1]; if (!x || x[0] !== d) days.push(x = [d, []]); x[1].push(g); });
   days.forEach(function (d, i) { left += '<section class="group"><h2>' + d[0] + '</h2>' + (i ? '' : '<p class="small muted" style="margin:-6px 0 10px">The number beside a team is how many points of its playoff odds ride on that game.</p>') + '<ul class="rows">' + d[1].map(function (g) { return item(g, g.id === on); }).join('') + '</ul></section>'; });
@@ -1557,8 +1622,8 @@ function viewScores() {
   if (tc) right += '<section class="panel">' + tc + '</section>';
   if (fin.length) right += '<section class="group"><h2>Final</h2><div class="fins">' + fin.map(finBox).join('') + '</div></section>';
   return [
-    ['hero', '<div class="head"><div><h1>' + hd[0] + '</h1><p class="muted">' + hd[1] + '</p></div></div>'],
-    ['live', top.length ? '<section><h2 class="vh">' + (live.length ? 'On now' : 'Biggest game next') + '</h2><ul class="rows">' + top.map(function (g) { return item(g, g.id === on, true); }).join('') + '</ul></section>' : ''],
+    ['hero', '<div class="head"><div><h1>' + hd[0] + '</h1>' + lede('scores') + '<p class="muted">' + (ready ? hd[1] : 'Checking the scores.') + '</p></div></div>'],
+    ['live', !ready ? '<div class="wait" aria-busy="true"><div class="sp"></div><div class="bleed"><div class="band ghost">Getting the latest scores</div><div class="turf"><div class="ez out" style="width:38px"></div><div class="ez in" style="width:38px"></div></div></div></div>' : top.length ? '<section><h2 class="vh">' + (live.length ? 'On now' : 'Biggest game next') + '</h2><ul class="rows">' + top.map(function (g) { return item(g, g.id === on, true); }).join('') + '</ul></section>' : ''],
     ['field', fields(colW())],
     ['rest', left && right ? '<div class="two"><div>' + left + '</div><div class="stack">' + right + '</div></div>' : left || (right && '<div class="stack">' + right + '</div>')],
     ['notes', notes()]
@@ -1587,7 +1652,7 @@ function board(conf) {
 }
 function viewOdds() {
   return [
-    ['hero', '<div class="head"><div><h1>Playoff odds</h1><p class="muted">In order of today’s seeds. The bar under each team is its chance of getting in. Tap a column to sort, or a team for its path.</p></div></div>'],
+    ['hero', '<div class="head"><div><h1>Playoff odds</h1>' + lede('odds') + '<p class="muted">The bar under each team is its chance of getting in. Tap a column to sort, or a team for its path.</p></div></div>'],
     ['boards', '<div class="boards"><section>' + board(0) + '</section><section>' + board(1) + '</section></div>'],
     ['notes', notes()]
   ];
@@ -1600,7 +1665,7 @@ function weekMovers(w) {
 }
 function viewWeeks() {
   var now = curWeek(), w = U.week || now, i, chips = '';
-  var h = [['hero', '<div class="head"><h1>' + (U.wtab === 'trend' ? 'Odds by week' : 'Week ' + w) + '</h1><div class="seg" role="group" aria-label="Show"><button data-wtab="games" data-k="wt1" aria-pressed="' + (U.wtab !== 'trend') + '">Games</button><button data-wtab="trend" data-k="wt2" aria-pressed="' + (U.wtab === 'trend') + '">Odds by week</button></div></div>']];
+  var h = [['hero', '<div class="head"><h1>' + (U.wtab === 'trend' ? 'Odds by week' : 'Week ' + w) + '</h1><div class="seg" role="group" aria-label="Show"><button data-wtab="games" data-k="wt1" aria-pressed="' + (U.wtab !== 'trend') + '">Games</button><button data-wtab="trend" data-k="wt2" aria-pressed="' + (U.wtab === 'trend') + '">Odds by week</button></div></div>' + lede('weeks')]];
   if (U.wtab === 'trend') return h.concat(trend());
   for (i = 1; i <= LASTWEEK; i++) chips += '<button data-week="' + i + '" data-k="w' + i + '" aria-pressed="' + (i === w) + '"' + (i === now ? ' class="now"' : '') + ' aria-label="Week ' + i + '">' + i + '</button>';
   h.push(['chips', '<div class="wk">' + chips + '</div>']);
@@ -1699,7 +1764,7 @@ function viewGame() {
   var g = BYID[U.game] || BYID[U.game = defaultGame()], s = SUM[g.id], live = g.st === 'in', fin = g.st === 'post', W = wide($('view').clientWidth >= 1000 ? ($('view').clientWidth - 84) / 2 : 760), m = U.metric;
   var wk = G.filter(function (x) { return x.w === g.w; }).sort(function (a, b) { var r = { 'in': 0, pre: 1, post: 2 }; return r[a.st] - r[b.st] || a.ts - b.ts; });
   var sw = '<div class="gswitch">' + wk.map(function (x) { return '<a href="#game-' + x.id + '" data-k="gs' + x.id + '"' + (x === g ? ' aria-current="true"' : '') + (x.st === 'in' ? ' class="on"' : '') + '><span>' + T[x.a] + (x.st === 'pre' ? ' at ' : ' ' + (x.st === 'in' ? x.la : x.as) + ', ') + T[x.h] + (x.st === 'pre' ? '' : ' ' + (x.st === 'in' ? x.lh : x.hs)) + '</span><small>' + (x.st === 'in' ? esc(gameClock(x)) : x.st === 'post' ? 'Final' : when(x)) + '</small></a>'; }).join('') + '</div>';
-  var head = '<h1 class="vh">' + esc(TM[g.a].nick) + ' at ' + esc(TM[g.h].nick) + '</h1>' + (fin ? '<article class="gp">' + scoreZone(g) + (g.hs === g.as ? '' : '<div class="done" style="--c:' + pair(g.a, g.h)[g.hs > g.as ? 1 : 0] + '"></div>') + '</article>' : panel(g, { solo: true, mid: live ? '<div class="bleed">' + driveField(g, s) + '</div><p class="sit">' + (g.dd ? '<b>' + esc(g.dd) + (g.spot ? ' at ' + esc(g.spot) : '') + '.</b> ' : '') + playText(g.lp) + '</p>' : '' }));
+  var head = '<h2 class="vh">' + esc(TM[g.a].nick) + ' at ' + esc(TM[g.h].nick) + '</h2>' + (fin ? '<article class="gp">' + scoreZone(g) + (g.hs === g.as ? '' : '<div class="done" style="--c:' + pair(g.a, g.h)[g.hs > g.as ? 1 : 0] + '"></div>') + '</article>' : panel(g, { solo: true, mid: live ? '<div class="bleed">' + driveField(g, s) + '</div><p class="sit">' + (g.dd ? '<b>' + esc(g.dd) + (g.spot ? ' at ' + esc(g.spot) : '') + '.</b> ' : '') + playText(g.lp) + '</p>' : '' }));
   var L = [], Rt = [];
   if (g.st !== 'pre') L.push('<section class="panel"><h2>Win probability</h2>' + (s && s.wp && s.wp.length > 1 ? wpChart(g, s, W) + '<p class="small muted">Gold dots are scores. Slide along the line for the play.</p>' : '<p class="muted">' + (s && s.fail ? 'The play-by-play didn’t load. It tries again with the next update.' : 'Loading the play-by-play.') + '</p>') + '</section>');
   var race = '<section class="panel"><h2>What it does to the playoff race</h2>';
@@ -1713,7 +1778,7 @@ function viewGame() {
     if (b) Rt.push('<section class="panel"><h2>Box score</h2>' + b + '</section>');
     if (ld) ($('view').clientWidth >= 1000 ? L : Rt).push('<section class="panel"><h2>Leaders</h2>' + ld + '</section>');
   }
-  return [['gsw', sw], ['ghead', head], ['gbody', Rt.length ? '<div class="two"><div class="stack">' + L.join('') + '</div><div class="stack">' + Rt.join('') + '</div></div>' : '<div class="stack">' + L.join('') + '</div>'], ['notes', notes()]];
+  return [['hero', '<h1>Gamecast</h1>' + lede('gamecast')], ['gsw', sw], ['ghead', head], ['gbody', Rt.length ? '<div class="two"><div class="stack">' + L.join('') + '</div><div class="stack">' + Rt.join('') + '</div></div>' : '<div class="stack">' + L.join('') + '</div>'], ['notes', notes()]];
 }
 function finalEffect(g) {
   if (g.w < 2 || !S.hist[g.w - 2]) return '<p class="muted">Final.</p>';
@@ -1842,7 +1907,7 @@ function bowl(t, W) {
 function viewBracket() {
   var t = tree(), v = $('view').clientWidth, W = v >= 1000 ? (v - 92) / 2 : v - (v >= 760 ? 48 : 32), left = G.filter(function (g) { return g.st !== 'post'; }).length, n = Object.keys(U.picks).length, any = Object.keys(BR).some(function (k) { return BR[k] > 0; });
   return [
-    ['hero', '<div class="head"><div><h1>Your bracket</h1><p class="muted">Tap a team to send it through. ' + (left ? 'Seeds assume the favorite wins each of the ' + left + ' games left' + (n ? ', except your ' + plural(n, 'pick') : '') + '. Change them in <a href="#weeks" style="text-decoration:underline;text-underline-offset:3px">Weeks</a>.' : 'These are the final seeds.') + '</p></div><div class="tools"><button class="btn go1" data-brfill data-k="brf">Fill with favorites</button>' + (any ? '<button class="btn" data-brclear data-k="brc">Clear</button>' : '') + '</div></div>'],
+    ['hero', '<div class="head"><div><h1>Your bracket</h1>' + lede('bracket') + '<p class="muted">Tap a team to send it through. ' + (left ? 'Seeds assume the favorite wins each of the ' + left + ' games left' + (n ? ', except your ' + plural(n, 'pick') : '') + '. Change them in <a href="#weeks" style="text-decoration:underline;text-underline-offset:3px">Weeks</a>.' : 'These are the final seeds.') + '</p></div><div class="tools"><button class="btn go1" data-brfill data-k="brf">Fill with favorites</button>' + (any ? '<button class="btn" data-brclear data-k="brc">Clear</button>' : '') + '</div></div>'],
     ['brk', '<div class="brk">' + confHTML(t, 0, W, false) + confHTML(t, 1, W, v >= 1000) + bowl(t, v >= 1000 ? 760 : v >= 760 ? v - 48 : v) + '</div>'],
     ['notes', notes()]
   ];
@@ -1888,15 +1953,17 @@ function route() {
   else if ((m = /^week-(\d+)$/.exec(h))) { U.view = 'weeks'; U.week = Math.min(LASTWEEK, Math.max(1, Number(m[1]))); U.wtab = 'games'; }
   else if (h === 'gamecast') { U.view = 'gamecast'; U.game = U.game || defaultGame(); }
   else U.view = VIEWS[h] ? h : 'scores';
-  if ($('sheet').open) $('sheet').close();
+  if ($('sheet').open) $('sheet').close(); if ($('menu').open) $('menu').close();
   clearTimeout(holdT); HOLD = false; PRESS = null; if (DRAG) drop();
   render(); if (U.view === 'gamecast') loadGame();
 }
 window.addEventListener('hashchange', route);
 document.addEventListener('click', function (e) {
-  var b = e.target.closest('button,a'); if (!b) { if (e.target === $('sheet')) $('sheet').close(); return; }
+  var b = e.target.closest('button,a'); if (!b) { if (e.target === $('sheet') || e.target === $('menu')) e.target.close(); return; }
   var d = b.dataset;
-  if (d.pick) { var p = d.pick.split(':'); if (DRAG) drop(); setPick(p[0], p[1]); }
+  if (b.id === 'menub') openMenu();
+  else if ('menuclose' in d || (b.tagName === 'A' && b.closest('#menu'))) $('menu').close();
+  else if (d.pick) { var p = d.pick.split(':'); if (DRAG) drop(); setPick(p[0], p[1]); }
   else if (d.open) reopen(d.open);
   else if (d.adv) advance(Number(d.adv.split(':')[0]), Number(d.adv.split(':')[1]));
   else if ('brfill' in d) fillBracket();
@@ -1913,6 +1980,7 @@ document.addEventListener('click', function (e) {
   else if (b.id === 'sync' || 'retry' in d) tick(true);
 });
 $('sheet').addEventListener('close', function () { U.sheet = null; });
+$('menu').addEventListener('close', function () { $('menub').setAttribute('aria-expanded', 'false'); });
 
 // chart readout: nearest point to the finger or pointer
 var tip = $('tip');
@@ -1943,7 +2011,7 @@ var rz; window.addEventListener('resize', function () { clearTimeout(rz); rz = s
 
 S.rat = E.fitRatings(plain(isFinal), 99);
 S.prob = G.map(function (g) { return g.st === 'post' ? null : pregame(g, S.rat); });
-route(); syncBar(); compute(); tick();
+route(); syncBar(); compute(); tick(); setTimeout(function () { if (!S.fresh) render(); }, 5100);
 window.addEventListener('focus', function () { if (S.okAt && Date.now() - S.okAt > 60e3) tick(); });
 window.__race = { S: S, U: U, G: G, DAY: DAY, SUM: SUM, tick: tick, tree: tree, pair: pair, motion: function () { return { hold: HOLD, drag: DRAG && DRAG.q }; } };   // for checks in the console
 })();
