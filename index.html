@@ -1162,7 +1162,7 @@ function pickBar(g) {
   return '<div class="pick" role="group" aria-label="Pick a winner">' + b('a', g.a, 1 - p) + b('h', g.h, p) + '</div>';
 }
 function moves(gi, n) {
-  var r = stakes(gi, 0); if (!r.length) return '<span>No playoff odds ride on this one</span>';
+  var r = stakes(gi, 0); if (!r.length) return '<span>' + (S.cur ? 'No playoff odds ride on this one' : 'Working out what is at stake') + '</span>';
   return r.slice(0, n).map(function (x) { return '<span>' + tag(x.t) + ' <b>' + Math.round(Math.abs(x.h - x.a) * 100) + '</b></span>'; }).join('') + (r.length > n ? '<span>and ' + (r.length - n) + ' more</span>' : '');
 }
 function stakesTable(g, m, n) {
